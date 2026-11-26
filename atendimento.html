@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Atendimento</title>
+</head>
+<body>
+  <div class="container">
+    <h2>Atendimento</h2>
+
+    <input id="nome" placeholder="Nome completo" required>
+    <input id="cpf" placeholder="CPF" required>
+
+    <select id="sexo">
+      <option value="">Selecione o sexo</option>
+      <option value="Feminino">Feminino</option>
+      <option value="Masculino">Masculino</option>
+      <option value="Outro">Outro</option>
+    </select>
+
+    <input id="idade" type="number" placeholder="Idade">
+    <input id="dataNascimento" type="date">
+    <input id="nomeMae" placeholder="Nome da mãe">
+    <input id="estadoCivil" placeholder="Estado civil">
+    <input id="endereco" placeholder="Endereço">
+    <input id="telefone" placeholder="Telefone">
+    <input id="email" type="email" placeholder="E-mail">
+    <input id="emergencia" placeholder="Contato de emergência">
+
+    <select id="tipo">
+      <option value="Convenio">Convênio</option>
+      <option value="Particular">Particular</option>
+    </select>
+
+    <input type="file" id="foto" accept="image/*">
+
+    <button type="button" onclick="cadastrar()">
+      Cadastrar
+    </button>
+
+    <p id="mensagem"></p>
+  </div>
+
+  <script>
+    async function cadastrar() {
+      const mensagem = document.getElementById("mensagem");
+
+      const dados = {
+        "nome completo": document.getElementById("nome").value,
+        "CPF/RG ou outro documento": document.getElementById("cpf").value,
+        "sexo": document.getElementById("sexo").value,
+        "idade": document.getElementById("idade").value,
+        "Data de Nascimento": document.getElementById("dataNascimento").value,
+        "Nome da Mãe": document.getElementById("nomeMae").value,
+        "Estado Civil": document.getElementById("estadoCivil").value,
+        "Endereço": document.getElementById("endereco").value,
+        "Telefone": document.getElementById("telefone").value,
+        "E-mail": document.getElementById("email").value,
+        "Contato de emergencia": document.getElementById("emergencia").value,
+        "tipo": document.getElementById("tipo").value
+      };
+
+      if (!dados["nome completo"].trim() || !dados["CPF/RG ou outro documento"].trim()) {
+        mensagem.textContent = "Preencha o nome e o CPF.";
+        return;
+      }
+
+      mensagem.textContent = "Enviando...";
+
+      try {
+        const resposta = await fetch(
+          "http://localhost:3000/atendimento",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dados)
+          }
+        );
+
+        if (!resposta.ok) {
+          throw new Error("Erro HTTP: " + resposta.status);
+        }
+
+        mensagem.textContent = "Paciente enviado para triagem!";
+      } catch (erro) {
+        console.error("Erro ao cadastrar:", erro);
+        mensagem.textContent =
+          "Não foi possível cadastrar. Verifique se o servidor está ligado.";
+      }
+    }
+  </script>
+</body>
+</html>

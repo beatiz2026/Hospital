@@ -1,0 +1,371 @@
+<
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Chamadas - Sistema Hospitalar</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #edf3f9;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2vh 2vw;
+}
+
+.tv-container {
+    display: flex;
+    width: 100%;
+    height: 96vh;
+    gap: 20px;
+}
+
+/* PAINEL ESQUERDO */
+.left-panel {
+    width: 32%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* PAINEL DIREITO */
+.right-panel {
+    width: 68%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* CAIXAS */
+.box {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(20, 50, 80, 0.08);
+    border: 1px solid #e1eaf2;
+    overflow: hidden;
+}
+
+/* TÍTULOS */
+.box-title {
+    color: #8293a5;
+    font-size: 1.8vw;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+/* LOCAL DA CHAMADA */
+.local-box {
+    flex: 1.1;
+    background: linear-gradient(145deg, #087fc4, #07518c);
+    border: none;
+}
+
+.local-box .box-title {
+    color: #d5edff;
+}
+
+.local-number {
+    color: #ffffff;
+    font-size: 10vw;
+    font-weight: 800;
+    line-height: 1;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.local-type {
+    color: #d5edff;
+    font-size: 1.7vw;
+    font-weight: 600;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+/* HISTÓRICO */
+.history-box {
+    flex: 1;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 25px 22px;
+}
+
+.history-box .box-title {
+    font-size: 1.5vw;
+    text-align: center;
+    color: #16456d;
+    margin-bottom: 25px;
+}
+
+#history-list {
+    list-style: none;
+    width: 100%;
+}
+
+#history-list li {
+    color: #31516d;
+    font-size: 1.35vw;
+    font-weight: 600;
+    padding: 16px 10px;
+    margin-bottom: 10px;
+    background: #f1f6fb;
+    border-left: 5px solid #1689cf;
+    border-radius: 7px;
+    text-align: left;
+}
+
+/* PACIENTE */
+.patient-box {
+    flex: 3;
+    background: #ffffff;
+    position: relative;
+}
+
+.patient-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: linear-gradient(90deg, #087fc4, #50c4ec);
+}
+
+.patient-box .box-title {
+    color: #7b8fa3;
+    margin-bottom: 35px;
+}
+
+.patient-name {
+    color: #07518c;
+    font-size: 5.5vw;
+    font-weight: 800;
+    line-height: 1.15;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* RODAPÉ / IDENTIDADE */
+.logo-box {
+    flex: 0.8;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 25px 40px;
+    background: #103b60;
+    border: none;
+}
+
+.logo-text {
+    color: #ffffff;
+    font-size: 2.5vw;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo-icon {
+    font-size: 3.5vw;
+}
+
+/* ANIMAÇÃO DE CHAMADA */
+@keyframes flash {
+    0%, 100% {
+        background-color: #ffffff;
+    }
+    50% {
+        background-color: #d8f1ff;
+    }
+}
+
+.flash {
+    animation: flash 0.5s ease 3;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .tv-container {
+        gap: 10px;
+    }
+
+    .left-panel, .right-panel {
+        gap: 10px;
+    }
+
+    .box {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .box-title {
+        font-size: 2.5vw;
+    }
+
+    .history-box .box-title {
+        font-size: 2.2vw;
+    }
+
+    #history-list li {
+        font-size: 2vw;
+        padding: 10px 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="tv-container">
+
+    <!-- PAINEL ESQUERDO -->
+    <div class="left-panel">
+
+        <div class="box local-box">
+            <div class="box-title" id="local-tipo">GUICHÊ</div>
+
+            <div class="local-number" id="local-numero">--</div>
+
+            <div class="local-type">DIRIJA-SE AO LOCAL</div>
+        </div>
+
+        <div class="box history-box">
+
+            <div class="box-title">
+                ÚLTIMAS CHAMADAS
+            </div>
+
+            <ul id="history-list">
+                <li>Aguardando chamadas...</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- PAINEL DIREITO -->
+    <div class="right-panel">
+
+        <div class="box patient-box">
+
+            <div class="box-title">
+                PACIENTE CHAMADO
+            </div>
+
+            <div class="patient-name" id="patient-name">
+                AGUARDANDO...
+            </div>
+
+        </div>
+
+        <div class="box logo-box">
+
+            <div class="logo-text">
+                🏥 SISTEMA HOSPITALAR
+            </div>
+
+            <div class="logo-icon">
+                ✚
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+let ultimoId = null;
+
+// Atualização das chamadas
+function atualizar() {
+
+    fetch("/tv/chamada")
+
+    .then(r => r.json())
+
+    .then(data => {
+
+        const chamada = data.chamada;
+        const historico = data.historico || [];
+
+        if (chamada) {
+
+            document.getElementById("local-tipo").innerText =
+                chamada.localTipo || "GUICHÊ";
+
+            document.getElementById("local-numero").innerText =
+                chamada.localNumero || "--";
+
+            document.getElementById("patient-name").innerText =
+                chamada.paciente || "AGUARDANDO...";
+
+            // Animação de nova chamada
+            if (chamada.id !== ultimoId) {
+
+                ultimoId = chamada.id;
+
+                const patientBox =
+                    document.querySelector(".patient-box");
+
+                patientBox.classList.remove("flash");
+
+                void patientBox.offsetWidth;
+
+                patientBox.classList.add("flash");
+            }
+        }
+
+        // Atualização do histórico
+        const list = document.getElementById("history-list");
+
+        list.innerHTML = "";
+
+        if (historico.length === 0) {
+            list.innerHTML = "<li>Aguardando chamadas...</li>";
+        }
+
+        historico.slice(0, 4).forEach(h => {
+
+            const li = document.createElement("li");
+
+            const tipo = h.localTipo
+                ? h.localTipo.substring(0, 4)
+                : "GUIC";
+
+            li.innerText =
+                `${tipo}. ${h.localNumero} - ${h.paciente}`;
+
+            list.appendChild(li);
+
+        });
+
+    })
+
+    .catch(err => console.log("Erro ao buscar chamada:", err));
+
+}
+
+// Primeira atualização
+atualizar();
+
+// Atualização automática a cada 2 segundos
+setInterval(atualizar, 2000);
+
+</script>
+
+</body>
+</html>

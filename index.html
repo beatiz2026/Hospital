@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Hospitalar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="logo">✚</div>
+
+    <h1>Sistema Hospitalar</h1>
+    <p class="subtitle">Acesso ao sistema de gerenciamento</p>
+
+    <div class="form">
+      <label for="usuario">Usuário</label>
+      <input id="usuario" type="text" placeholder="Digite seu usuário">
+
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" placeholder="Digite sua senha">
+
+      <button onclick="login()">Entrar no sistema</button>
+    </div>
+
+    <p class="footer">Sistema de Gestão Hospitalar © 2026</p>
+
+  </main>
+
+  <script>
+    function login() {
+      fetch("http://localhost:3000/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          usuario: document.getElementById("usuario").value,
+          senha: document.getElementById("senha").value
+        })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if(data.tipo === "triagem") location.href = "triagem.html";
+        if(data.tipo === "medico") location.href = "medico.html";
+        if(data.tipo === "atendimento") location.href = "atendimento.html";
+      })
+      .catch(() => alert("Não foi possível conectar ao servidor."));
+    }
+  </script>
+
+</body>
+</html>
